@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo Skalabilitas Vercel</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    button {
+      background: #03a9f4;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      font-size: 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    #response {
+      margin-top: 20px;
+      font-size: 16px;
+      max-width: 600px;
+      text-align: center;
+      background: #222;
+      padding: 15px;
+      border-radius: 8px;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <h1>Demo Skalabilitas Vercel</h1>
+  <p>Klik tombol di bawah untuk memanggil API dan lihat response dari instance Vercel</p>
+  <button onclick="callApi()">Panggil API</button>
+  <pre id="response">Response akan muncul di sini...</pre>
+
+  <script>
+    async function callApi() {
+      const responseElem = document.getElementById('response');
+      responseElem.textContent = "Memanggil API...";
+      try {
+        const res = await fetch('/api/hello');
+        const data = await res.json();
+        responseElem.textContent = JSON.stringify(data, null, 2);
+      } catch (error) {
+        responseElem.textContent = "Error memanggil API: " + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
